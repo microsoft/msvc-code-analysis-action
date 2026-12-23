@@ -9099,7 +9099,7 @@ function getCommonAnalyzeArguments(toolchain, options) {
   }
 
   if (options.additionalArgs) {
-    args = args.concat(toolrunner.argStringToArray(options.additionalArgs));
+    args.push(...toolrunner.argStringToArray(options.additionalArgs));
   }
 
   return args;

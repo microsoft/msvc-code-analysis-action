@@ -43,6 +43,11 @@ jobs:
             outcome: success
             ruleset: NativeRecommendedRules.ruleset
             ignoredPaths: test/sample/failure
+          - test: Additional compiler arguments
+            outcome: success
+            ruleset: NativeRecommendedRules.ruleset
+            ignoredPaths: test/sample/failure
+            additionalArgs: /DMSVC_ANALYSIS_TEST=1 /diagnostics:column
           - test: Custom ruleset
             outcome: success
             ruleset: test/sample/Custom.ruleset
@@ -74,6 +79,7 @@ jobs:
         ruleset: ${{ matrix.ruleset }}
         ignoreSystemHeaders: true
         ignoredPaths: ${{ matrix.ignoredPaths }}
+        additionalArgs: ${{ matrix.additionalArgs }}
 
     - name: Validate expected action outcome
       if: steps.run_action.outcome != matrix.outcome
