@@ -15,7 +15,7 @@ const cmakeExePath = path.normalize("C:\\path\\to\\cmake.exe");
 const cmakeBuildDir = path.normalize("path\\to\\cmake\\build");
 const cmakeSrcDir = path.normalize("path\\to\\project\\src");
 
-const cmakeApiDir = path.join(cmakeBuildDir, path.normalize(".cmake\\api\\v1"));
+const cmakeApiDir = path.join(cmakeBuildDir, ".cmake", "api", "v1");
 const cmakeQueryDir = path.join(cmakeApiDir, "query");
 const cmakeReplyDir = path.join(cmakeApiDir, "reply");
 
